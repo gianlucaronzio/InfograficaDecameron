@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il Decameron – Infografica</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --oro: #c9a84c;
+  --oro-chiaro: #e8c97a;
+  --oro-scuro: #8a6a1f;
+  --rosso: #8b1a1a;
+  --rosso-m: #a52222;
+  --avorio: #f7f1e4;
+  --pergamena: #ede0c4;
+  --perg-scura: #d4c098;
+  --marrone: #3a2a1c;
+  --marrone-m: #5a3c2c;
+  --verde: #1a3a2a;
+  --card-bg: linear-gradient(160deg,#ede0c4 0%,#f7f1e4 55%,#e8d9b8 100%);
+  --shadow: 0 6px 30px rgba(0,0,0,.45);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'EB Garamond', serif; background: var(--marrone); color: var(--marrone); font-size: 16px; line-height: 1.65; }
+
+.page { max-width: 1080px; margin: 0 auto; padding: 44px 28px 72px; }
+
+/* HEADER */
+.header { text-align: center; margin-bottom: 52px; }
+.header-rule { width: 200px; height: 1.5px; background: linear-gradient(90deg,transparent,var(--oro),transparent); margin: 0 auto 18px; }
+.eyebrow { font-family: 'Cinzel',serif; font-size:.72rem; letter-spacing:.38em; color:var(--oro-chiaro); text-transform:uppercase; margin-bottom:10px; opacity:.8; }
+.header h1 { font-family:'Cinzel Decorative',serif; font-size:clamp(2.6rem,6vw,4.2rem); color:var(--oro); line-height:1.05; text-shadow:0 2px 20px rgba(0,0,0,.6); letter-spacing:.04em; margin-bottom:6px; }
+.header-sub { font-family:'Cinzel',serif; font-size:.95rem; color:var(--perg-scura); letter-spacing:.2em; margin-bottom:12px; }
+.header-quote { font-style:italic; font-size:1.1rem; color:var(--pergamena); opacity:.7; max-width:520px; margin:0 auto; }
+.header-fleuron { font-size:1.5rem; color:var(--oro); opacity:.5; margin-top:18px; letter-spacing:.4em; }
+
+/* SECTION LABEL */
+.section-label { display:flex; align-items:center; gap:14px; margin:38px 0 18px; }
+.section-label span { font-family:'Cinzel',serif; font-size:.7rem; letter-spacing:.36em; text-transform:uppercase; color:var(--oro); opacity:.6; white-space:nowrap; }
+.section-label::before,.section-label::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(201,168,76,.35),transparent); }
+
+/* CARD BASE */
+.card { background:var(--card-bg); border:1.5px solid var(--oro-scuro); border-radius:7px; padding:26px 28px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.card-tag { font-family:'Cinzel',serif; font-size:.67rem; letter-spacing:.28em; text-transform:uppercase; color:var(--rosso-m); display:flex; align-items:center; gap:10px; margin-bottom:13px; }
+.card-tag::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--oro-scuro),transparent); opacity:.6; }
+.card h2 { font-family:'Cinzel',serif; font-size:1.08rem; color:var(--marrone); margin-bottom:11px; font-weight:700; line-height:1.25; }
+.card p { font-size:.97rem; color:var(--marrone-m); line-height:1.7; }
+.card p + p { margin-top:9px; }
+
+/* CARD VARIANTS */
+.card-dark { background:linear-gradient(145deg,#1e0e06 0%,var(--marrone) 100%); border-color:var(--oro-scuro); }
+.card-dark .card-tag { color:var(--oro-chiaro); }
+.card-dark .card-tag::after { background:linear-gradient(90deg,var(--oro-scuro),transparent); opacity:.5; }
+.card-dark h2 { color:var(--oro); }
+.card-dark p { color:rgba(245,239,224,.85); }
+
+.card-rosso { background:linear-gradient(145deg,#5a0f0f 0%,#8b1a1a 100%); border-color:var(--oro-scuro); }
+.card-rosso .card-tag { color:var(--oro-chiaro); }
+.card-rosso .card-tag::after { background:linear-gradient(90deg,var(--oro-scuro),transparent); }
+.card-rosso h2 { color:var(--oro); font-size:1.15rem; }
+.card-rosso p { color:rgba(245,239,224,.85); }
+
+.card-verde { background:linear-gradient(145deg,#0d2418 0%,var(--verde) 100%); border-color:var(--oro-scuro); }
+.card-verde .card-tag { color:var(--oro-chiaro); }
+.card-verde .card-tag::after { background:linear-gradient(90deg,var(--oro-scuro),transparent); }
+.card-verde h2 { color:var(--oro); }
+.card-verde p { color:rgba(245,239,224,.85); }
+
+/* GRIDS */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; }
+.mb20 { margin-bottom:20px; }
+.mb24 { margin-bottom:24px; }
+.mt10 { margin-top:10px; }
+.mt12 { margin-top:12px; }
+@media(max-width:820px){ .g3{grid-template-columns:1fr 1fr;} }
+@media(max-width:560px){ .g2,.g3{grid-template-columns:1fr;} }
+
+/* STRUTTURA */
+.formula-row { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:18px 0 20px; }
+.f-box { background:rgba(255,255,255,.08); border:1px solid rgba(201,168,76,.4); border-radius:5px; padding:9px 14px; text-align:center; flex:1; min-width:70px; }
+.f-box .fn { font-family:'Cinzel Decorative',serif; font-size:1.6rem; color:var(--oro); line-height:1; }
+.f-box .fl { font-family:'Cinzel',serif; font-size:.62rem; letter-spacing:.12em; color:var(--perg-scura); text-transform:uppercase; margin-top:3px; }
+.f-arrow { color:var(--oro-scuro); font-size:1.1rem; opacity:.6; padding:0 2px; }
+
+.giornate-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin-top:14px; }
+.g-pill { background:rgba(255,255,255,.07); border:1px solid rgba(201,168,76,.25); border-radius:4px; padding:8px 6px; text-align:center; }
+.g-pill .gnum { font-family:'Cinzel',serif; font-size:.8rem; color:var(--oro-chiaro); font-weight:700; display:block; margin-bottom:4px; }
+.g-pill .gtema { font-size:.65rem; color:rgba(237,224,196,.65); font-style:italic; line-height:1.25; }
+
+/* DESTINATARI */
+.dest-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin-top:16px; }
+.dest-item { background:rgba(255,255,255,.07); border:1px solid rgba(201,168,76,.22); border-radius:5px; padding:14px 15px; }
+.dest-icon { font-size:1.3rem; margin-bottom:7px; line-height:1; }
+.dest-name { font-family:'Cinzel',serif; font-size:.73rem; color:var(--oro-chiaro); letter-spacing:.08em; margin-bottom:5px; font-weight:600; }
+.dest-desc { font-size:.83rem; color:rgba(245,239,224,.72); line-height:1.48; }
+@media(max-width:700px){ .dest-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:420px){ .dest-grid{grid-template-columns:1fr;} }
+
+/* TEMI */
+.tema-block { display:flex; gap:14px; align-items:flex-start; padding:13px 0; border-bottom:1px solid rgba(201,168,76,.13); }
+.tema-block:last-child { border-bottom:none; padding-bottom:0; }
+.tema-block:first-child { padding-top:0; }
+.tema-letter { font-family:'Cinzel Decorative',serif; font-size:1.7rem; line-height:1; min-width:38px; text-align:center; margin-top:2px; }
+.tema-body strong { font-family:'Cinzel',serif; font-size:.88rem; font-weight:700; display:block; margin-bottom:3px; color:var(--marrone); }
+.tema-body p { font-size:.9rem; line-height:1.55; }
+
+.chip-row { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+.chip { font-family:'Cinzel',serif; font-size:.65rem; letter-spacing:.07em; padding:4px 12px; border-radius:20px; border:1px solid; }
+.c-r { background:rgba(139,26,26,.1); border-color:var(--rosso-m); color:var(--rosso); }
+.c-g { background:rgba(26,58,42,.1); border-color:#2a6a3a; color:#1a4a2a; }
+.c-o { background:rgba(138,106,31,.1); border-color:var(--oro-scuro); color:var(--oro-scuro); }
+.c-b { background:rgba(15,30,56,.1); border-color:#2a4a80; color:#1e3a6e; }
+
+/* GENERE NOVELLA */
+.nv-list { list-style:none; margin-top:10px; }
+.nv-list li { display:flex; gap:9px; align-items:flex-start; padding:7px 0; border-bottom:1px solid rgba(201,168,76,.13); font-size:.9rem; color:rgba(245,239,224,.82); line-height:1.5; }
+.nv-list li:last-child { border-bottom:none; }
+.nv-list li::before { content:'◆'; color:var(--oro-scuro); font-size:.5rem; margin-top:6px; flex-shrink:0; }
+
+/* NOVELLE */
+.nov-header { display:flex; align-items:flex-start; gap:10px; margin-bottom:11px; }
+.nov-day { font-family:'Cinzel Decorative',serif; font-size:1.7rem; color:var(--oro-scuro); line-height:1; min-width:38px; flex-shrink:0; margin-top:1px; }
+.nov-title { font-family:'Cinzel',serif; font-size:.95rem; font-weight:700; color:var(--marrone); line-height:1.2; margin-bottom:5px; }
+.nov-tag { display:inline-block; font-family:'Cinzel',serif; font-size:.62rem; letter-spacing:.08em; padding:2px 10px; border-radius:12px; border:1px solid; }
+.t-av { background:rgba(20,40,100,.08); border-color:#2a4a90; color:#1e3a6e; }
+.t-am { background:rgba(139,26,26,.08); border-color:var(--rosso-m); color:var(--rosso); }
+.t-fo { background:rgba(138,106,31,.1); border-color:var(--oro-scuro); color:var(--oro-scuro); }
+.t-in { background:rgba(20,80,50,.1); border-color:#2a7a4a; color:#1a5a34; }
+.t-tr { background:rgba(50,10,10,.1); border-color:#6a1a1a; color:#5a0f0f; }
+.nov-text { font-size:.91rem; line-height:1.65; color:var(--marrone-m); }
+
+/* LINGUA */
+.pill-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.l-pill { background:rgba(201,168,76,.09); border:1px solid rgba(201,168,76,.3); border-radius:4px; padding:5px 12px; font-size:.82rem; font-style:italic; color:var(--pergamena); }
+
+/* FOOTER */
+.footer { text-align:center; margin-top:52px; font-family:'Cinzel',serif; font-size:.68rem; letter-spacing:.22em; color:var(--oro-scuro); opacity:.5; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-rule"></div>
+    <div class="eyebrow">Giovanni Boccaccio · Firenze, 1348–1353</div>
+    <h1>Il Decameron</h1>
+    <div class="header-sub">Prencipe Galeotto</div>
+    <div class="header-quote">«Umana cosa è aver compassione degli afflitti»</div>
+    <div class="header-fleuron">✦ ✦ ✦</div>
+  </div>
+
+  <!-- TITOLO E SOTTOTITOLO -->
+  <div class="section-label"><span>Il titolo e il sottotitolo</span></div>
+  <div class="g2 mb24">
+    <div class="card card-dark">
+      <div class="card-tag">Decameron — dal greco</div>
+      <h2>«Dieci giorni»</h2>
+      <p>Il titolo è un <strong style="color:var(--oro-chiaro)">calco dal greco</strong>: <em>déka</em> (δέκα, «dieci») + <em>hēméra</em> (ἡμέρα, «giorno») = <em>Decameron</em>, ovvero «opera dei dieci giorni». Boccaccio sceglie una parola greca per evocare la <strong style="color:var(--oro-chiaro)">dignità letteraria classica</strong> del volgare, segnalando che la sua raccolta in prosa italiana aspira alle vette della grande tradizione antica.</p>
+      <p class="mt10">Il modello implicito è l'<em>Hexameron</em> di Sant'Ambrogio (commento ai sei giorni della Creazione): Boccaccio rovescia ironicamente il genere religioso medievale — invece della cosmogonia divina, una <strong style="color:var(--oro-chiaro)">creazione umana e laica</strong>, un mondo fatto di parole, storie e piacere terreno. Dieci giornate contro i sei giorni del Genesi.</p>
+    </div>
+    <div class="card" style="border-left: 4px solid var(--oro-scuro);">
+      <div class="card-tag">Prencipe Galeotto — il sottotitolo</div>
+      <h2>Il libro che fa da mezzano</h2>
+      <p>Il sottotitolo allude a un celebre episodio della <em>Commedia</em> dantesca (<strong>Inferno V</strong>): Paolo e Francesca si scambiano il primo bacio leggendo il romanzo arturiano di <em>Lancillotto e Ginevra</em>. Francesca racconta: <em>«Galeotto fu il libro e chi lo scrisse»</em> — Galeotto (Galehaut) è il cavaliere che fa da <strong>intermediario</strong> tra i due amanti.</p>
+      <p class="mt10">Boccaccio riprende questa figura e la applica al proprio libro: il Decameron è esplicitamente dichiarato un <strong>«prencipe galeotto»</strong>, cioè un <em>libro-mezzano</em>, un intermediario d'amore. È un atto di <strong>consapevolezza letteraria</strong> e di provocazione: Boccaccio sa che il suo libro potrà suscitare desideri, e lo rivendica come scopo legittimo. L'amore — anche quello fisico — ha diritto di cittadinanza nella letteratura alta.</p>
+    </div>
+  </div>
+
+  <!-- STRUTTURA -->
+  <div class="section-label"><span>Struttura dell'opera</span></div>
+  <div class="mb24">
+    <div class="card card-rosso">
+      <div class="card-tag">Architettura narrativa</div>
+      <div class="formula-row">
+        <div class="f-box"><div class="fn">1</div><div class="fl">Cornice</div></div>
+        <div class="f-arrow">→</div>
+        <div class="f-box"><div class="fn">10</div><div class="fl">Giornate</div></div>
+        <div class="f-arrow">×</div>
+        <div class="f-box"><div class="fn">10</div><div class="fl">Novellatori</div></div>
+        <div class="f-arrow">×</div>
+        <div class="f-box"><div class="fn">10</div><div class="fl">Novelle</div></div>
+        <div class="f-arrow">=</div>
+        <div class="f-box"><div class="fn">100</div><div class="fl">Novelle totali</div></div>
+      </div>
+      <p style="font-size:.93rem; margin-bottom:15px;">
+        <strong style="color:var(--oro-chiaro)">La cornice:</strong> sette giovani donne (<em>Pampinea, Fiammetta, Filomena, Emilia, Lauretta, Neifile, Elissa</em>) e tre giovani uomini (<em>Panfilo, Filostrato, Dioneo</em>) fuggono la <strong style="color:var(--oro-chiaro)">peste di Firenze del 1348</strong> e si rifugiano in una villa di campagna. Per <em>quattordici giorni</em> — dieci di narrazione, quattro di pausa festiva — si raccontano novelle a turno. Ogni giorno viene eletto un <em>re</em> o una <em>regina</em> che assegna il tema. La cornice è struttura simmetrica e geometrica: un <strong style="color:var(--oro-chiaro)">ordine umano</strong> contrapposto al caos della morte. Eccezione: Dioneo, sempre ultimo, racconta fuori tema per privilegio.
+      </p>
+      <div class="giornate-grid">
+        <div class="g-pill"><span class="gnum">I</span><span class="gtema">Tema libero — critica al costume</span></div>
+        <div class="g-pill"><span class="gnum">II</span><span class="gtema">Fortuna avversa → lieto fine</span></div>
+        <div class="g-pill"><span class="gnum">III</span><span class="gtema">Ingegno per meta desiderata</span></div>
+        <div class="g-pill"><span class="gnum">IV</span><span class="gtema">Amori a triste fine</span></div>
+        <div class="g-pill"><span class="gnum">V</span><span class="gtema">Amori lieti dopo traversie</span></div>
+        <div class="g-pill"><span class="gnum">VI</span><span class="gtema">Risposta pronta e spiritosa</span></div>
+        <div class="g-pill"><span class="gnum">VII</span><span class="gtema">Beffe delle mogli ai mariti</span></div>
+        <div class="g-pill"><span class="gnum">VIII</span><span class="gtema">Beffe reciproche</span></div>
+        <div class="g-pill"><span class="gnum">IX</span><span class="gtema">Tema libero</span></div>
+        <div class="g-pill"><span class="gnum">X</span><span class="gtema">Liberalità e magnificenza</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESTINATARI -->
+  <div class="section-label"><span>Destinatari</span></div>
+  <div class="mb24">
+    <div class="card card-dark">
+      <div class="card-tag">A chi è rivolto il Decameron</div>
+      <h2>«A quelle che amano» — e non solo</h2>
+      <p>Nel <em>Proemio</em>, Boccaccio dichiara di scrivere per le <strong style="color:var(--oro-chiaro)">donne innamorate</strong> che, costrette in casa dalle convenzioni sociali, non trovano sfogo alle pene d'amore come fanno gli uomini. A loro offre <em>«diletto delle sollazzevoli cose»</em> e <em>«utili consigli»</em>. Ma la dedica è anche una scelta retorica e letteraria: il pubblico reale è molto più ampio e articolato.</p>
+      <div class="dest-grid">
+        <div class="dest-item">
+          <div class="dest-icon">👑</div>
+          <div class="dest-name">Donne nobili e borghesi</div>
+          <div class="dest-desc">Destinatarie esplicite del Proemio: donne colte, costrette all'ozio domestico. Boccaccio offre loro consolazione e intrattenimento letterario elevato.</div>
+        </div>
+        <div class="dest-item">
+          <div class="dest-icon">⚖️</div>
+          <div class="dest-name">Mercanti e borghesia urbana</div>
+          <div class="dest-desc">Il vero pubblico implicito: uomini d'affari fiorentini che riconoscono nei protagonisti il proprio mondo, i propri valori e le proprie astuzie quotidiane.</div>
+        </div>
+        <div class="dest-item">
+          <div class="dest-icon">📜</div>
+          <div class="dest-name">Intellettuali e letterati</div>
+          <div class="dest-desc">Lettori capaci di cogliere i modelli classici latini, la parodia dell'agiografia, le allusioni dantesche e la finezza della prosa periodica.</div>
+        </div>
+        <div class="dest-item">
+          <div class="dest-icon">🏙️</div>
+          <div class="dest-name">La società trecentesca</div>
+          <div class="dest-desc">In senso lato, tutta la società urbana italiana post-pestilenziale: l'opera è uno specchio critico dei costumi del tempo, senza escludere nessuno.</div>
+        </div>
+        <div class="dest-item">
+          <div class="dest-icon">✝️</div>
+          <div class="dest-name">I «destinatari negativi»</div>
+          <div class="dest-desc">Boccaccio esclude polemicamente il clero corrotto e i moralisti bigotti, di cui fa invece oggetto di beffa e critica aperta lungo tutto il libro.</div>
+        </div>
+        <div class="dest-item">
+          <div class="dest-icon">🌍</div>
+          <div class="dest-name">La posterità europea</div>
+          <div class="dest-desc">Consapevolmente o no, Boccaccio scrive per la letteratura europea: il Decameron viene tradotto e imitato in tutto il continente entro un secolo dalla sua composizione.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMI -->
+  <div class="section-label"><span>Temi chiave</span></div>
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-tag">I tre motori narrativi</div>
+      <h2>Fortuna · Ingegno · Amore</h2>
+      <div class="tema-block">
+        <div class="tema-letter" style="color:var(--rosso)">F</div>
+        <div class="tema-body">
+          <strong>Fortuna</strong>
+          <p>La sorte imprevedibile rovescia le vite in un istante: dalla ricchezza alla miseria, dalla libertà alla schiavitù. L'uomo può subirla passivamente o affrontarla con l'ingegno. Il Decameron celebra chi non si rassegna. Simbolo: la <em>ruota della Fortuna</em>, eredità medievale riletta in chiave attiva e moderna.</p>
+        </div>
+      </div>
+      <div class="tema-block">
+        <div class="tema-letter" style="color:var(--oro-scuro)">I</div>
+        <div class="tema-body">
+          <strong>Ingegno</strong>
+          <p>La furbizia pratica, la battuta pronta, la beffa architettata: virtù tipicamente borghese, contrapposta alla forza bruta e all'autorità costituita. Chi sa usare le parole e il pensiero sopravvive, si riscatta, trionfa. L'ingegno è la risposta umana alla Fortuna e all'ingiustizia sociale.</p>
+        </div>
+      </div>
+      <div class="tema-block">
+        <div class="tema-letter" style="color:var(--verde)">A</div>
+        <div class="tema-body">
+          <strong>Amore</strong>
+          <p>Forza naturale, irresistibile, democratica: attraversa nobili e servi, frati e mercanti. Non è peccato ma pienezza della vita umana. Boccaccio supera l'ascetismo medievale: l'amore — anche sensuale — è legittimo. La sua repressione è ipocrisia e violenza sociale.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Temi secondari e trasversali</div>
+      <h2>Il mondo nel Decameron</h2>
+      <div class="tema-block">
+        <div class="tema-letter" style="color:#8b1a1a; font-size:1.1rem; margin-top:4px;">✝</div>
+        <div class="tema-body">
+          <strong>Critica alla Chiesa e al clero</strong>
+          <p>Frati avidi, preti corrotti, sante ipocrite: la satira ecclesiastica è uno dei filoni più vivaci. Boccaccio non attacca la fede, ma la corruzione istituzionale. Ser Ciappelletto (I,1) — malfattore proclamato santo — è l'emblema della credulità popolare sfruttata dalla Chiesa.</p>
+        </div>
+      </div>
+      <div class="tema-block">
+        <div class="tema-letter" style="color:var(--oro-scuro); font-size:1.1rem; margin-top:4px;">⚖</div>
+        <div class="tema-body">
+          <strong>Mercatura, denaro e mobilità sociale</strong>
+          <p>Il denaro è forza positiva e simbolo di intraprendenza borghese. I personaggi viaggiano, commerciano, si arricchiscono o rovinano. La ricchezza non è vergogna, ma frutto di virtù operosa — ribaltamento dell'ideale nobiliare medievale.</p>
+        </div>
+      </div>
+      <div class="tema-block">
+        <div class="tema-letter" style="color:#1a3a6a; font-size:1.1rem; margin-top:4px;">♀</div>
+        <div class="tema-body">
+          <strong>La condizione femminile</strong>
+          <p>Le donne del Decameron non sono vittime passive: agiscono, ingannano, amano, resistono. Boccaccio rappresenta con empatia le costrizioni sociali femminili e ne valorizza l'intelligenza. La stessa brigata è guidata spesso da donne.</p>
+        </div>
+      </div>
+      <div class="chip-row">
+        <span class="chip c-g">nobiltà d'animo vs nobiltà di sangue</span>
+        <span class="chip c-r">morte e sopravvivenza</span>
+        <span class="chip c-o">cortesia e magnificenza</span>
+        <span class="chip c-b">beffa e comicità</span>
+        <span class="chip c-g">relativismo morale</span>
+        <span class="chip c-r">trasgressione e desiderio</span>
+        <span class="chip c-o">identità e travestimento</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERE NOVELLA -->
+  <div class="section-label"><span>Il genere novella</span></div>
+
+  <!-- Definizione + struttura -->
+  <div class="g2 mb20">
+    <div class="card card-verde">
+      <div class="card-tag">Definizione</div>
+      <h2>Che cos'è la novella?</h2>
+      <p>La parola <em>novella</em> significa letteralmente <strong style="color:var(--oro-chiaro)">«cosa nuova»</strong>: un fatto inatteso, degno di essere raccontato perché rompe la normalità. Boccaccio trasforma questo genere narrativo breve in una <strong style="color:var(--oro-chiaro)">forma letteraria alta e autonoma</strong>, distinta dai modelli precedenti: non più supporto alla predicazione, non più semplice aneddoto, ma narrazione che vale in sé, per il piacere del racconto e della lingua.</p>
+      <p class="mt10">La novella boccacciana ha una <strong style="color:var(--oro-chiaro)">struttura chiusa e rigorosa</strong>, modellata sulla tradizione retorica classica:<br>
+      <span style="display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,.09);border:1px solid rgba(201,168,76,.3);border-radius:4px;padding:4px 10px;font-size:.83rem;font-style:italic;">Situazione iniziale</span>
+        <span style="color:var(--oro-scuro);opacity:.7;">→</span>
+        <span style="background:rgba(255,255,255,.09);border:1px solid rgba(201,168,76,.3);border-radius:4px;padding:4px 10px;font-size:.83rem;font-style:italic;">Rottura dell'equilibrio</span>
+        <span style="color:var(--oro-scuro);opacity:.7;">→</span>
+        <span style="background:rgba(255,255,255,.09);border:1px solid rgba(201,168,76,.3);border-radius:4px;padding:4px 10px;font-size:.83rem;font-style:italic;">Peripezie</span>
+        <span style="color:var(--oro-scuro);opacity:.7;">→</span>
+        <span style="background:rgba(255,255,255,.09);border:1px solid rgba(201,168,76,.3);border-radius:4px;padding:4px 10px;font-size:.83rem;font-style:italic;">Scioglimento</span>
+      </span></p>
+    </div>
+    <div class="card card-verde">
+      <div class="card-tag">Confronto con i generi precedenti</div>
+      <h2>Novella vs. modelli medievali</h2>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:.84rem;color:rgba(245,239,224,.82);margin-top:6px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.1em;color:var(--oro-chiaro);padding:5px 8px;border-bottom:1px solid rgba(201,168,76,.3);">Genere</th>
+              <th style="text-align:left;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.1em;color:var(--oro-chiaro);padding:5px 8px;border-bottom:1px solid rgba(201,168,76,.3);">Scopo</th>
+              <th style="text-align:left;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.1em;color:var(--oro-chiaro);padding:5px 8px;border-bottom:1px solid rgba(201,168,76,.3);">Personaggi</th>
+              <th style="text-align:left;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.1em;color:var(--oro-chiaro);padding:5px 8px;border-bottom:1px solid rgba(201,168,76,.3);">Prospettiva</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,.06);">
+              <td style="padding:6px 8px;font-family:'Cinzel',serif;font-size:.75rem;color:var(--oro-chiaro);">Exemplum</td>
+              <td style="padding:6px 8px;">Edificare moralmente</td>
+              <td style="padding:6px 8px;">Tipi allegorici</td>
+              <td style="padding:6px 8px;">Religiosa</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,.06);">
+              <td style="padding:6px 8px;font-family:'Cinzel',serif;font-size:.75rem;color:var(--oro-chiaro);">Fabliaux</td>
+              <td style="padding:6px 8px;">Far ridere (comico)</td>
+              <td style="padding:6px 8px;">Tipi fissi (furbo, cornuto)</td>
+              <td style="padding:6px 8px;">Volgare, orale</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,.06);">
+              <td style="padding:6px 8px;font-family:'Cinzel',serif;font-size:.75rem;color:var(--oro-chiaro);">Novellino</td>
+              <td style="padding:6px 8px;">Aneddoto cortigiano</td>
+              <td style="padding:6px 8px;">Figure storiche / cortesi</td>
+              <td style="padding:6px 8px;">Nobiliare</td>
+            </tr>
+            <tr>
+              <td style="padding:6px 8px;font-family:'Cinzel',serif;font-size:.75rem;color:var(--oro);">Novella (Boccaccio)</td>
+              <td style="padding:6px 8px;color:rgba(245,239,224,.95);">Dilettare <em>e</em> istruire</td>
+              <td style="padding:6px 8px;color:rgba(245,239,224,.95);">Persone reali e concrete</td>
+              <td style="padding:6px 8px;color:rgba(245,239,224,.95);">Laica e umana</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Caratteristiche -->
+  <div class="mb24">
+    <div class="card">
+      <div class="card-tag">Caratteristiche fondamentali della novella boccacciana</div>
+      <h2>Sette tratti distintivi</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:8px;">
+        <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(138,106,31,.18);">
+          <div style="font-family:'Cinzel Decorative',serif;font-size:1.15rem;color:var(--oro-scuro);min-width:28px;text-align:center;margin-top:1px;">1</div>
+          <div><strong style="font-family:'Cinzel',serif;font-size:.85rem;display:block;margin-bottom:2px;color:var(--marrone);">Personaggi realistici</strong><span style="font-size:.88rem;color:var(--marrone-m);">Mercanti, dame, frati, re — figure concrete con nome, città, professione. Non allegorie.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(138,106,31,.18);">
+          <div style="font-family:'Cinzel Decorative',serif;font-size:1.15rem;color:var(--oro-scuro);min-width:28px;text-align:center;margin-top:1px;">2</div>
+          <div><strong style="font-family:'Cinzel',serif;font-size:.85rem;display:block;margin-bottom:2px;color:var(--marrone);">Ambientazione contemporanea</strong><span style="font-size:.88rem;color:var(--marrone-m);">Firenze, Napoli, Palermo, Cipro — luoghi reali e riconoscibili, non simbolici.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(138,106,31,.18);">
+          <div style="font-family:'Cinzel Decorative',serif;font-size:1.15rem;color:var(--oro-scuro);min-width:28px;text-align:center;margin-top:1px;">3</div>
+          <div><strong style="font-family:'Cinzel',serif;font-size:.85rem;display:block;margin-bottom:2px;color:var(--marrone);">Prospettiva laica</strong><span style="font-size:.88rem;color:var(--marrone-m);">Il mondo terreno ha valore in sé. La morale cristiana è presente ma non predominante.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(138,106,31,.18);">
+          <div style="font-family:'Cinzel Decorative',serif;font-size:1.15rem;color:var(--oro-scuro);min-width:28px;text-align:center;margin-top:1px;">4</div>
+          <div><strong style="font-family:'Cinzel',serif;font-size:.85rem;display:block;margin-bottom:2px;color:var(--marrone);">Pluralità di registri</strong><span style="font-size:.88rem;color:var(--marrone-m);">Tragico, comico, elegiaco, erotico, avventuroso — a volte nella stessa novella.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(138,106,31,.18);">
+          <div style="font-family:'Cinzel Decorative',serif;font-size:1.15rem;color:var(--oro-scuro);min-width:28px;text-align:center;margin-top:1px;">5</div>
+          <div><strong style="font-family:'Cinzel',serif;font-size:.85rem;display:block;margin-bottom:2px;color:var(--marrone);">Narratore onnisciente</strong><span style="font-size:.88rem;color:var(--marrone-m);">Voce ironica ed empatica: commenta, giudica, prende posizione, guida il lettore.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(138,106,31,.18);">
+          <div style="font-family:'Cinzel Decorative',serif;font-size:1.15rem;color:var(--oro-scuro);min-width:28px;text-align:center;margin-top:1px;">6</div>
+          <div><strong style="font-family:'Cinzel',serif;font-size:.85rem;display:block;margin-bottom:2px;color:var(--marrone);">Prosa d'arte</strong><span style="font-size:.88rem;color:var(--marrone-m);">Periodo ampio e periodato su Cicerone e Livio, ma aperto al parlato e al dialetto.</span></div>
+        </div>
+        <div style="display:flex;gap:12px;padding:10px 0;grid-column:1/-1;">
+          <div style="font-family:'Cinzel Decorative',serif;font-size:1.15rem;color:var(--oro-scuro);min-width:28px;text-align:center;margin-top:1px;">7</div>
+          <div><strong style="font-family:'Cinzel',serif;font-size:.85rem;display:block;margin-bottom:2px;color:var(--marrone);">Funzione duplice: <em>delectare</em> et <em>prodesse</em></strong><span style="font-size:.88rem;color:var(--marrone-m);">Il piacere della lettura ha la precedenza sull'insegnamento morale — ribaltamento dell'<em>exemplum</em> medievale. La novella intrattiene, ma nel farlo rappresenta il mondo e insegna a leggerlo.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOVELLE -->
+  <div class="section-label"><span>Novelle nel dettaglio</span></div>
+  <div class="g3 mb24">
+
+    <div class="card">
+      <div class="nov-header">
+        <div class="nov-day">II</div>
+        <div>
+          <div class="nov-title">Landolfo Rufolo</div>
+          <span class="nov-tag t-fo">Fortuna · Avventura marina</span>
+        </div>
+      </div>
+      <p class="nov-text">Mercante di Ravello, rovinato dal commercio, diventa pirata per rifarsi. Naufrago, si salva aggrappato a uno scrigno pieno di <strong>rubini</strong>. La Fortuna come ruota imprevedibile: ricchezza → miseria → prosperità. Trionfa chi non si rassegna. Prototipo della novella d'avventura marina nel genere.</p>
+    </div>
+
+    <div class="card">
+      <div class="nov-header">
+        <div class="nov-day">II</div>
+        <div>
+          <div class="nov-title">Andreuccio da Perugia</div>
+          <span class="nov-tag t-av">Avventura · Beffa · Ingegno</span>
+        </div>
+      </div>
+      <p class="nov-text">In una sola notte napoletana: tre disavventure — cade in un vicolo, finisce in una tomba, ruba il rubino all'arcivescovo morto. Da ingenuo provinciale diventa ladro astuto. <em>Bildungsroman</em> notturno e picaresco: l'ingegno sostituisce la credulità. Vivida descrizione del sottomondo urbano.</p>
+    </div>
+
+    <div class="card">
+      <div class="nov-header">
+        <div class="nov-day">IV</div>
+        <div>
+          <div class="nov-title">Lisabetta da Messina</div>
+          <span class="nov-tag t-tr">Amore tragico · Lirica</span>
+        </div>
+      </div>
+      <p class="nov-text">I fratelli uccidono l'amante Lorenzo, povero garzone. Lisabetta dissotterra il cadavere, ne conserva la testa in un vaso di <strong>basilico</strong> innaffiato di lacrime. I fratelli gettano il vaso: lei muore di dolore. Amore assoluto che supera la morte. Ispirerà Keats (<em>Isabella</em>) e De Musset.</p>
+    </div>
+
+    <div class="card">
+      <div class="nov-header">
+        <div class="nov-day">V</div>
+        <div>
+          <div class="nov-title">Federigo degli Alberighi</div>
+          <span class="nov-tag t-am">Amore · Nobiltà d'animo</span>
+        </div>
+      </div>
+      <p class="nov-text">Gentiluomo fiorentino si impoverisce per amore di Monna Giovanna. Quando lei viene a chiedergli il <strong>falcone</strong> pregiato per il figlio malato, lo uccide e lo serve a cena. La donna, commossa, lo sposa. Tema della <em>liberalità</em>: la nobiltà d'animo supera la ricchezza. Tra le novelle stilisticamente più equilibrate del libro.</p>
+    </div>
+
+    <div class="card">
+      <div class="nov-header">
+        <div class="nov-day">V</div>
+        <div>
+          <div class="nov-title">Nastagio degli Onesti</div>
+          <span class="nov-tag t-fo">Visione infernale · Soprannaturale</span>
+        </div>
+      </div>
+      <p class="nov-text">Nella pineta di Ravenna, ogni venerdì: una <strong>caccia infernale</strong> — un cavaliere squarta con i cani la donna che lo aveva respinto. Nastagio organizza un banchetto nel bosco: la sua amata, terrorizzata, cede. Unico episodio gotico-dantesco del Decameron. Dipinto da <em>Botticelli</em> in quattro tavole (1483 ca.).</p>
+    </div>
+
+    <div class="card">
+      <div class="nov-header">
+        <div class="nov-day">VI</div>
+        <div>
+          <div class="nov-title">Chichibio e la gru</div>
+          <span class="nov-tag t-in">Ingegno · Beffa comica</span>
+        </div>
+      </div>
+      <p class="nov-text">Il cuoco veneziano Chichibio dona una coscia di gru all'innamorata; scoperto dal padrone Currado, sostiene che le gru dormono su una gamba sola. Di fronte alle gru sul lago: <em>«Ah, messere, voi non gridaste ier sera!»</em> — Currado ride e perdona. La battuta pronta salva la vita: trionfo dell'ingegno umile sulla prepotenza.</p>
+    </div>
+
+    <div class="card" style="border-top: 3px solid var(--oro-scuro);">
+      <div class="nov-header">
+        <div class="nov-day">X</div>
+        <div>
+          <div class="nov-title">Griselda (X, 10)</div>
+          <span class="nov-tag t-am">Virtù · Magnanimità · Chiusura</span>
+        </div>
+      </div>
+      <p class="nov-text">Novella conclusiva del Decameron, narrata da <strong>Dioneo</strong>. Il marchese Gualtieri sposa la povera contadina Griselda e la sottopone a crudeli prove per anni: le toglie i figli (che finge di far uccidere), la ripudia, la costringe a preparare le nozze con la sua supposta nuova sposa — che è in realtà la figlia ritrovata. Griselda supera tutto con umiltà e silenzio assoluti. Gualtieri la riprende e la rimette in onore.</p>
+      <p class="nov-text mt10"><strong>Valore simbolico:</strong> Griselda chiude l'intera opera come emblema di <em>magnificenza dell'animo</em>. Boccaccio però lascia aperta un'interpretazione ambigua — Dioneo stesso commenta che Gualtieri si comportò «barbaramente». La novella è allegoria della <strong>fedeltà assoluta</strong> (letta in chiave religiosa da Petrarca, che la tradusse in latino), ma anche specchio critico della <strong>sopraffazione maschile</strong>. Fu la più famosa in Europa per secoli.</p>
+    </div>
+
+  </div>
+
+  <!-- LINGUA -->
+  <div class="section-label"><span>Lingua e stile</span></div>
+  <div class="g2 mb24">
+    <div class="card card-dark">
+      <div class="card-tag">La lingua del Decameron</div>
+      <h2>Il volgare fiorentino come lingua d'arte</h2>
+      <p>Boccaccio usa il <strong style="color:var(--oro-chiaro)">volgare fiorentino</strong> elevandolo a lingua letteraria alta, degna di stare accanto al latino. La sua prosa periodica diventa il modello canonico: Pietro Bembo nelle <em>Prose della volgar lingua</em> (1525) lo eleggerà a norma del volgare in prosa, accanto a Petrarca per la lirica.</p>
+      <p class="mt10">Non è un volgare ingenuo: è una <strong style="color:var(--oro-chiaro)">prosa costruita</strong>, lavorata sulla tradizione retorica latina (Cicerone, Tito Livio), ma capace di aprirsi al parlato, alla battuta, al dialetto. La varietà stilistica rispecchia la varietà del mondo rappresentato.</p>
+      <div class="pill-row">
+        <span class="l-pill">Periodo ampio e subordinato</span>
+        <span class="l-pill">Cursus ritmico finale</span>
+        <span class="l-pill">Latinismi colti</span>
+        <span class="l-pill">Tecnicismi mercantili</span>
+        <span class="l-pill">Discorso diretto vivace</span>
+        <span class="l-pill">Dialetti regionali</span>
+        <span class="l-pill">Variazione alto / basso</span>
+        <span class="l-pill">Ironia narratoriale</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-tag">Fonti e ricezione europea</div>
+      <h2>Modelli, influenze, posterità</h2>
+      <p><strong>Fonti principali:</strong> <em>Novellino</em>, <em>fabliaux</em> francesi, <em>Libro dei sette savi</em> (tradizione orientale), aneddoti latini medievali, tradizione toscana orale, stesso Boccaccio (<em>Filocolo</em>).</p>
+      <p class="mt10"><strong>Influenza europea:</strong> Chaucer (<em>Canterbury Tales</em>), Margherita di Navarra (<em>Heptaméron</em>), Cervantes, Shakespeare (<em>Cymbeline</em>, <em>All's Well That Ends Well</em>). In Italia: Masuccio Salernitano, Bandello, Straparola, Basile.</p>
+      <p class="mt10"><strong>La «Commedia umana»:</strong> Boccaccio contrappone programmaticamente l'opera alla <em>Commedia</em> dantesca. Non l'aldilà e la trascendenza, ma il <em>mondo terreno</em> — variegato, contraddittorio, laico — è degno di rappresentazione letteraria alta. L'opera fu subito diffusissima: circolava in copie manoscritte già prima della morte di Boccaccio (1375) e fu tra i primi libri stampati in italiano dopo il 1470.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;color:var(--oro);opacity:.22;font-size:1.1rem;letter-spacing:.5em;margin-top:4px;">✦ ✦ ✦</div>
+  <div class="footer">Giovanni Boccaccio · Il Decameron · ca. 1348–1353 · Firenze</div>
+
+</div>
+</body>
+</html>
